@@ -21,7 +21,7 @@
     --text-faint: rgba(232,224,208,0.25);
   }
 
-  html { scroll-snap-type: y mandatory; overflow-y: scroll; background: var(--bg); }
+  html { overflow-y: scroll; scroll-behavior: smooth; background: var(--bg); }
   body { font-family: 'Cormorant Garamond', serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
 
   /* ─── POPUP ─── */
@@ -120,7 +120,6 @@
 
   /* ─── SECTIONS ─── */
   section {
-    scroll-snap-align: start;
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
@@ -129,8 +128,8 @@
     padding: 3rem 2rem;
     position: relative;
     opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.9s ease, transform 0.9s ease;
+    transform: translateY(22px);
+    transition: opacity 0.75s ease-out, transform 0.75s ease-out;
   }
   section.visible { opacity: 1; transform: translateY(0); }
 
@@ -473,14 +472,13 @@
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
-          io.unobserve(entry.target); // fire once, unobserve to save CPU
+          io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.08 });
 
     sections.forEach(function (s) { io.observe(s); });
   } else {
-    // Fallback: just show all
     sections.forEach(function (s) { s.classList.add('visible'); });
   }
 

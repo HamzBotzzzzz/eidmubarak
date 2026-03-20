@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Selamat Idul Fitri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cormorant+SC:wght@300&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080808;
+    --gold: #c9a84c;
+    --gold-soft: rgba(201,168,76,0.18);
+    --gold-line: rgba(201,168,76,0.35);
+    --text: #e8e0d0;
+    --text-dim: rgba(232,224,208,0.5);
+    --text-faint: rgba(232,224,208,0.25);
+  }
+
+  html { scroll-snap-type: y mandatory; overflow-y: scroll; background: var(--bg); }
+  body { font-family: 'Cormorant Garamond', serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+  /* ─── POPUP ─── */
+  #popup {
+    position: fixed; inset: 0; z-index: 100;
+    background: var(--bg);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 2rem;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #popup.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  .popup-eyebrow {
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s ease forwards;
+  }
+
+  .popup-title {
+    font-size: clamp(1.6rem, 6vw, 2.4rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.3;
+    text-align: center;
+    color: var(--text);
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s ease forwards;
+  }
+
+  .popup-input-wrap {
+    width: 100%;
+    max-width: 320px;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s ease forwards;
+  }
+
+  .popup-input-wrap::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 1px;
+    background: var(--gold-line);
+  }
+
+  #nameInput {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--text);
+    padding: 0.5rem 0 0.6rem;
+    text-align: center;
+    caret-color: var(--gold);
+  }
+
+  #nameInput::placeholder { color: var(--text-faint); font-style: italic; }
+
+  #continueBtn {
+    margin-top: 2.5rem;
+    background: transparent;
+    border: 1px solid var(--gold-line);
+    color: var(--gold);
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    padding: 0.75rem 2.5rem;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.1s ease forwards;
+  }
+  #continueBtn:active { background: var(--gold-soft); color: var(--text); }
+
+  /* ─── ORNAMENT ─── */
+  .ornament {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+    margin: 0 auto;
+  }
+  .ornament-v {
+    width: 1px; height: 40px;
+    background: linear-gradient(180deg, transparent, var(--gold-line), transparent);
+    margin: 0 auto;
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    scroll-snap-align: start;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  section.visible { opacity: 1; transform: translateY(0); }
+
+  /* subtle grain texture via SVG filter */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 200;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    opacity: 0.4;
+  }
+
+  /* ─── SECTION 1 ─── */
+  #s1 { gap: 1.2rem; text-align: center; }
+
+  .s1-label {
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .s1-name {
+    font-size: clamp(2.4rem, 9vw, 4.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .s1-body {
+    font-size: clamp(0.95rem, 3.2vw, 1.15rem);
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--text-dim);
+    max-width: 340px;
+    font-style: italic;
+  }
+
+  /* ─── SECTION 2 ─── */
+  #s2 { gap: 0; text-align: center; }
+
+  .s2-inner {
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    align-items: center;
+  }
+
+  .s2-line {
+    font-size: clamp(1rem, 3.5vw, 1.2rem);
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  .s2-line.em {
+    color: var(--text);
+    font-size: clamp(1.05rem, 3.8vw, 1.3rem);
+  }
+
+  /* ─── SECTION 3 ─── */
+  #s3 { gap: 0; text-align: center; }
+
+  .s3-inner {
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+    align-items: center;
+  }
+
+  .s3-lead {
+    font-size: clamp(1rem, 3.5vw, 1.2rem);
+    font-weight: 300;
+    line-height: 1.9;
+    font-style: italic;
+    color: var(--text-dim);
+  }
+
+  .s3-climax {
+    font-size: clamp(1.15rem, 4.2vw, 1.45rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.85;
+  }
+
+  .s3-name-call {
+    font-size: clamp(1.4rem, 5vw, 1.9rem);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: 0.03em;
+  }
+
+  /* ─── SECTION 4 ─── */
+  #s4 { gap: 1.5rem; text-align: center; }
+
+  .s4-inner {
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+    align-items: center;
+  }
+
+  .s4-greeting {
+    font-family: 'Cormorant SC', serif;
+    font-size: clamp(1rem, 3.5vw, 1.3rem);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .s4-maaf {
+    font-size: clamp(0.95rem, 3vw, 1.1rem);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--text-dim);
+    line-height: 1.85;
+  }
+
+  .s4-wish {
+    font-size: clamp(0.9rem, 2.8vw, 1rem);
+    font-style: italic;
+    color: var(--text-faint);
+    line-height: 1.9;
+  }
+
+  .s4-sig {
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+  }
+
+  /* ─── SCROLL HINT ─── */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.4;
+  }
+  .scroll-hint span {
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    color: var(--text-faint);
+  }
+  .scroll-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: scrollBounce 2s ease-in-out infinite;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: none; }
+    from { opacity: 0; transform: translateY(16px); }
+  }
+  @keyframes scrollBounce {
+    0%, 100% { transform: translateY(0); opacity: 0.4; }
+    50% { transform: translateY(6px); opacity: 0.9; }
+  }
+
+  /* ─── GOLD CORNER ACCENT ─── */
+  .corner-tl, .corner-br {
+    position: absolute;
+    width: 28px; height: 28px;
+    opacity: 0.3;
+  }
+  .corner-tl { top: 1.5rem; left: 1.5rem; border-top: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+  .corner-br { bottom: 1.5rem; right: 1.5rem; border-bottom: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- POPUP -->
+<div id="popup">
+  <p class="popup-eyebrow">1446 H</p>
+  <h1 class="popup-title">happy eid fitri,<br>for you</h1>
+  <div class="popup-input-wrap">
+    <input id="nameInput" type="text" placeholder="namamu…" maxlength="30" autocomplete="off" spellcheck="false">
+  </div>
+  <button id="continueBtn">lanjut</button>
+</div>
+
+<!-- SECTION 1 — GREETING -->
+<section id="s1">
+  <div class="corner-tl"></div>
+  <div class="corner-br"></div>
+
+  <p class="s1-label">Selamat Idul Fitri</p>
+  <div class="ornament-v"></div>
+  <h2 class="s1-name"><span class="nama"></span>,</h2>
+  <div class="ornament" style="margin: 0.4rem auto;"></div>
+  <p class="s1-body">
+    Idul Fitri selalu datang dengan cara yang sederhana,<br>
+    tapi rasanya tidak pernah benar-benar sama.<br><br>
+    Ada hal-hal yang berubah,<br>
+    ada juga yang tetap tinggal di tempatnya.
+  </p>
+
+  <div class="scroll-hint">
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- SECTION 2 — INTI 1 -->
+<section id="s2">
+  <div class="corner-tl"></div>
+  <div class="corner-br"></div>
+  <div class="s2-inner">
+    <div class="ornament"></div>
+    <p class="s2-line">Tahun ini berjalan dengan caranya sendiri.</p>
+    <p class="s2-line">Tidak semua sesuai rencana,<br>dan tidak semuanya bisa dikendalikan.</p>
+    <div class="ornament-v"></div>
+    <p class="s2-line em">Tapi kamu tetap sampai di titik ini,<br>dan itu sudah cukup berarti.</p>
+    <div class="ornament"></div>
+  </div>
+</section>
+
+<!-- SECTION 3 — INTI 2 / KLIMAKS -->
+<section id="s3">
+  <div class="corner-tl"></div>
+  <div class="corner-br"></div>
+  <div class="s3-inner">
+    <div class="ornament"></div>
+    <p class="s3-lead">
+      Di hari yang seharusnya kembali suci ini,<br>
+      tidak semua hal harus selesai sekaligus.
+    </p>
+    <div class="ornament-v"></div>
+    <p class="s3-climax">
+      Kadang cukup dengan menerima,<br>
+      bahwa tidak semua hal harus<br>
+      dipaksakan baik-baik saja.
+    </p>
+    <div class="ornament-v"></div>
+    <p class="s3-name-call">Dan itu tidak apa-apa, <span class="nama"></span>.</p>
+    <div class="ornament"></div>
+  </div>
+</section>
+
+<!-- SECTION 4 — CLOSING -->
+<section id="s4">
+  <div class="corner-tl"></div>
+  <div class="corner-br"></div>
+  <div class="s4-inner">
+    <div class="ornament"></div>
+    <p class="s4-greeting">
+      Selamat Hari Raya Idul Fitri,<br>
+      <span class="nama"></span>.
+    </p>
+    <p class="s4-maaf">Mohon maaf lahir dan batin.</p>
+    <div class="ornament-v"></div>
+    <p class="s4-wish">
+      Semoga langkahmu ke depan lebih ringan,<br>
+      dan hatimu menemukan<br>
+      tempat pulang yang lebih tenang.
+    </p>
+    <div class="ornament"></div>
+    <p class="s4-sig">— ilhamm</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+
+  // ── NAMA LOGIC ──
+  var KEY = 'eid_name_v1';
+
+  function injectNama(nama) {
+    document.querySelectorAll('.nama').forEach(function (el) {
+      el.textContent = nama;
+    });
+  }
+
+  function showSite(nama) {
+    injectNama(nama);
+    var popup = document.getElementById('popup');
+    popup.classList.add('hidden');
+    // Trigger first section visibility right away
+    var first = document.getElementById('s1');
+    if (first) {
+      requestAnimationFrame(function () {
+        first.classList.add('visible');
+      });
+    }
+  }
+
+  // Check localStorage
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+
+  if (saved && saved.trim().length > 0) {
+    showSite(saved.trim());
+  }
+
+  // Popup interaction
+  var btn = document.getElementById('continueBtn');
+  var input = document.getElementById('nameInput');
+
+  function handleContinue() {
+    var nama = input.value.trim();
+    if (!nama) {
+      input.focus();
+      input.style.borderBottom = '1px solid var(--gold)';
+      return;
+    }
+    try { localStorage.setItem(KEY, nama); } catch (e) {}
+    showSite(nama);
+  }
+
+  btn.addEventListener('click', handleContinue);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') handleContinue();
+  });
+
+  // ── INTERSECTION OBSERVER (section reveal) ──
+  // Low-end safe: threshold 0.15, no rootMargin tricks
+  var sections = document.querySelectorAll('section');
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target); // fire once, unobserve to save CPU
+        }
+      });
+    }, { threshold: 0.15 });
+
+    sections.forEach(function (s) { io.observe(s); });
+  } else {
+    // Fallback: just show all
+    sections.forEach(function (s) { s.classList.add('visible'); });
+  }
+
+})();
+</script>
+</body>
+</html>
